@@ -3,3 +3,4 @@
 .vscode
 input*.txt
 build
+.venv

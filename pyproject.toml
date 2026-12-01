@@ -1,2 +1,7 @@
+[project]
+name = "aoc"
+version = "0.0.1"
+requires-python = ">=3.15"
+
 [tool.ruff]
 line-length = 120
