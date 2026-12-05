@@ -1,7 +1,5 @@
 import fileinput
-import sys
 from collections.abc import Callable
-from functools import cache
 
 with fileinput.input() as f:
     buttons_spec = f.readline()
@@ -33,37 +31,39 @@ def parse_button(spec: str) -> Button:
 buttons = [parse_button(spec) for spec in buttons_spec.split()]
 
 
-# Part 1
-@cache
 def all_nums_within_press(current_num: int, presses_left: int) -> set[int]:
-    if presses_left == 0:
-        return {current_num}
-    reachable = {current_num}
-    for button in buttons:
-        next_num = button(current_num)
-        reachable = reachable.union(all_nums_within_press(next_num, presses_left - 1))
-    return reachable
+    seen = {current_num}
+    next_numbers_to_process = {current_num}
+
+    for _ in range(presses_left):
+        tmp = set()
+        for button in buttons:
+            tmp.update(button(number) for number in next_numbers_to_process)
+
+        next_numbers_to_process = tmp - seen
+        seen.update(next_numbers_to_process)
+
+    return seen
 
 
 print(sum(all_nums_within_press(0, presses_left=3)))
 
 
 # Part 2
-def all_reachable_numbers(start: int):
-    seen = set()
+def all_reachable_numbers(start: int) -> set[int]:
+    seen = {start}
+    stack = [start]
 
-    def _go(current_num: int) -> set[int]:
-        if current_num in seen or current_num > 9999:
-            return
+    while stack:
+        current = stack.pop()
 
-        seen.add(current_num)
         for button in buttons:
-            next_num = button(current_num)
-            _go(next_num)
+            next_num = button(current)
+            if next_num <= 9999 and next_num not in seen:
+                seen.add(next_num)
+                stack.append(next_num)
 
-    _go(start)
     return seen
 
 
-sys.setrecursionlimit(10001)
 print(sum(all_reachable_numbers(0)))
