@@ -5,3 +5,8 @@ requires-python = ">=3.15"
 
 [tool.ruff]
 line-length = 120
+
+[dependency-groups]
+dev = [
+    "pyrefly>=1.5.2",
+]
