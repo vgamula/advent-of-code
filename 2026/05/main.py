@@ -31,16 +31,13 @@ def parse_button(spec: str) -> Button:
 buttons = [parse_button(spec) for spec in buttons_spec.split()]
 
 
+# Part 1 (BFS)
 def all_nums_within_press(current_num: int, presses_left: int) -> set[int]:
     seen = {current_num}
     next_numbers_to_process = {current_num}
 
     for _ in range(presses_left):
-        tmp = set()
-        for button in buttons:
-            tmp.update(button(number) for number in next_numbers_to_process)
-
-        next_numbers_to_process = tmp - seen
+        next_numbers_to_process = {button(number) for button in buttons for number in next_numbers_to_process} - seen
         seen.update(next_numbers_to_process)
 
     return seen
@@ -49,7 +46,7 @@ def all_nums_within_press(current_num: int, presses_left: int) -> set[int]:
 print(sum(all_nums_within_press(0, presses_left=3)))
 
 
-# Part 2
+# Part 2 (DFS)
 def all_reachable_numbers(start: int) -> set[int]:
     seen = {start}
     stack = [start]
