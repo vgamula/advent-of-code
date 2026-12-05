@@ -10,6 +10,7 @@ Button = Callable[[int], int]
 
 
 def parse_button(spec: str) -> Button:
+    spec = spec.strip("[").strip("]")
     if spec.isdigit():
         x = int(spec)
         return lambda state: state * 10 + x
@@ -29,15 +30,7 @@ def parse_button(spec: str) -> Button:
     assert False, spec
 
 
-def parse_buttons(buttons_spec: str) -> list[Button]:
-    buttons = []
-    for spec in buttons_spec.split():
-        spec = spec[1:-1]
-        buttons.append(parse_button(spec))
-    return buttons
-
-
-buttons = parse_buttons(buttons_spec)
+buttons = [parse_button(spec) for spec in buttons_spec.split()]
 
 
 # Part 1
